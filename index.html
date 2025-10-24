@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Changer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mood Quotes Generator</h1>
+        <p>Select your mood:</p>
+
+        <select id="mood">
+            <option value="">--Choose one--</option>
+            <option value="happy">Happy</option>
+            <option value="sad">Sad</option>
+            <option value="angry">Angry</option>
+            <option value="stressed">Stressed</option>
+            <option value="motivated">Motivated</option>
+        </select>
+
+        <button onclick="generateQuote()">Show Quote</button>
+
+        <p id="quote"></p>
+    </div>
+
+    <script>
+        const quotes = {
+            happy: [
+                "Happiness is not out there, it’s in you.",
+                "Smile — it’s free therapy!",
+                "The purpose of our lives is to be happy."
+            ],
+            sad: [
+                "Crying doesn’t mean you’re weak. It means you’ve been strong for too long.",
+                "Even the darkest night will end and the sun will rise.",
+                "Tears are words that the heart can’t express."
+            ],
+            angry: [
+                "Anger is one letter short of danger.",
+                "Take a deep breath. You are stronger than your anger.",
+                "Don’t let anger control your story."
+            ],
+            stressed: [
+                "Breathe. It’s just a bad day, not a bad life.",
+                "You can’t calm the storm, so stop trying. Calm yourself.",
+                "Relax — you’ve handled harder things before."
+            ],
+            motivated: [
+                "Don’t stop when you’re tired. Stop when you’re done.",
+                "Push yourself because no one else is going to do it for you.",
+                "Small progress is still progress."
+            ]
+        };
+
+        function generateQuote() {
+            const mood = document.getElementById("mood").value;
+            const quoteBox = document.getElementById("quote");
+
+            if (!mood) {
+                quoteBox.textContent = "Please select a mood first!";
+                return;
+            }
+
+            const moodQuotes = quotes[mood];
+            const randomQuote = moodQuotes[Math.floor(Math.random() * moodQuotes.length)];
+
+            quoteBox.textContent = `"${randomQuote}"`;
+        }
+    </script>
+</body>
+</html>
